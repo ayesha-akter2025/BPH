@@ -1,0 +1,11 @@
+import express from "express";
+import * as jobCtrl from "../controllers/jobController.js";
+import { protect, restrictTo } from "../middleware/auth.js";
+const router = express.Router();
+router.post("/", protect, restrictTo("recruiter"), jobCtrl.createJob);
+router.get("/my-jobs", protect, restrictTo("recruiter"), jobCtrl.getMyJobs);
+router.put("/:id", protect, restrictTo("recruiter"), jobCtrl.updateJob);
+router.delete("/:id", protect, restrictTo("recruiter"), jobCtrl.deleteJob);
+router.get("/search", protect, jobCtrl.searchJobs);
+router.get("/:jobId", protect, jobCtrl.getJobDetails);
+export default router;

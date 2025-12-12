@@ -1,0 +1,13 @@
+import express from "express";
+import * as authCtrl from "../controllers/authController.js";
+import { protect } from "../middleware/auth.js";
+const router = express.Router();
+router.post("/signup", authCtrl.signup);
+router.post("/verify-otp", authCtrl.verifyOtp);
+router.post("/resend-otp", authCtrl.resendOtp);
+router.post("/login", authCtrl.login);
+router.post("/forgot-password", authCtrl.forgotPassword);
+router.post("/verify-reset-otp", authCtrl.verifyResetOtp);
+router.post("/reset-password", authCtrl.resetPassword);
+router.get("/me", protect, authCtrl.me);
+export default router;
